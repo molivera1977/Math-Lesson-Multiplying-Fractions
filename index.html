@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplying Whole Numbers × Fractions | Mr. O's Math</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap');
+
+  :root {
+    --sky: #1a91d0;
+    --sun: #f7c948;
+    --grass: #3bb06a;
+    --coral: #f0613a;
+    --purple: #7c5cbf;
+    --cream: #fffdf4;
+    --dark: #1e1e2e;
+    --card: #ffffff;
+    --shadow: 0 6px 0px rgba(0,0,0,0.15);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--sky) 0%, #0e6fa3 100%);
+    padding: 24px 32px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 60%),
+                radial-gradient(circle at 80% 30%, rgba(247,201,72,0.12) 0%, transparent 50%);
+  }
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #fff;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+    position: relative;
+  }
+  header p {
+    color: rgba(255,255,255,0.88);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 4px;
+    position: relative;
+  }
+
+  /* ── TAB NAV ── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 16px 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all .2s;
+    box-shadow: var(--shadow);
+    letter-spacing: .4px;
+  }
+  .tab-btn[data-tab="learn"]    { background: var(--sky);    color: #fff; }
+  .tab-btn[data-tab="practice"] { background: var(--grass);  color: #fff; }
+  .tab-btn[data-tab="quiz"]     { background: var(--coral);  color: #fff; }
+  .tab-btn:not(.active) { opacity: 0.55; transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,0.12); }
+  .tab-btn.active { opacity: 1; transform: translateY(0); }
+  .tab-btn:hover { opacity: .9; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 28px 16px 60px; max-width: 860px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    border: 3px solid transparent;
+    position: relative;
+  }
+  .card.sky    { border-color: var(--sky); }
+  .card.sun    { border-color: var(--sun); background: #fffbea; }
+  .card.grass  { border-color: var(--grass); }
+  .card.purple { border-color: var(--purple); background: #f5f0ff; }
+
+  .card-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: .78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .label-sky    { background: var(--sky); }
+  .label-sun    { background: #d4a017; }
+  .label-grass  { background: var(--grass); }
+  .label-purple { background: var(--purple); }
+  .label-coral  { background: var(--coral); }
+
+  h2 { font-family: 'Fredoka One', cursive; font-size: 1.55rem; margin-bottom: 10px; }
+  h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 8px; }
+  p, li { font-size: 1.02rem; line-height: 1.65; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  /* ── FRACTION DISPLAY ── */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    font-weight: 800;
+    font-size: 1.2em;
+    line-height: 1;
+  }
+  .frac span { display: block; text-align: center; }
+  .frac .num { border-bottom: 3px solid currentColor; padding-bottom: 2px; }
+  .frac .den { padding-top: 2px; }
+
+  /* ── BIG VISUAL FRACTION ── */
+  .big-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--sky);
+    margin: 0 8px;
+    vertical-align: middle;
+  }
+  .big-frac .num { border-bottom: 4px solid var(--sky); padding-bottom: 4px; line-height: 1; }
+  .big-frac .den { padding-top: 4px; line-height: 1; }
+
+  /* ── EQUATION BOX ── */
+  .equation {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    padding: 20px;
+    background: #f0f7ff;
+    border-radius: 14px;
+    margin: 16px 0;
+    color: var(--dark);
+    border: 2px dashed var(--sky);
+  }
+  .equation .big { font-size: 1.3em; color: var(--sky); }
+
+  /* ── STEPS ── */
+  .steps { counter-reset: step; }
+  .step {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    padding: 16px 20px;
+    background: #f8f9ff;
+    border-radius: 14px;
+    border-left: 6px solid var(--sky);
+  }
+  .step::before {
+    content: counter(step);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: #fff;
+    background: var(--sky);
+    min-width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step p { font-size: 1.02rem; }
+
+  /* ── PIE CHART VISUAL ── */
+  .pie-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  .pie-wrap { text-align: center; }
+  .pie-wrap span { display: block; font-size: .82rem; font-weight: 700; color: #555; margin-top: 5px; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, #fff9e0, #fff3c4);
+    border: 2px solid var(--sun);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-weight: 700;
+  }
+  .highlight .emoji { font-size: 1.4rem; margin-right: 8px; }
+
+  /* ── REAL WORLD ── */
+  .real-world {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: #f0fff5;
+    border: 2px solid var(--grass);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .real-world .icon { font-size: 2.2rem; flex-shrink: 0; }
+
+  /* ── PRACTICE ── */
+  .practice-problem {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--grass);
+  }
+  .practice-problem .prompt {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+  .step-boxes { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .step-box {
+    flex: 1; min-width: 140px;
+    background: #f0fff5;
+    border: 2px solid var(--grass);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: .95rem;
+  }
+  .step-box strong { display: block; color: var(--grass); font-size: .85rem; margin-bottom: 4px; }
+
+  /* ── INPUT ── */
+  .answer-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .answer-row label { font-weight: 700; font-size: 1rem; }
+  .frac-input { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .frac-input input[type="number"] {
+    width: 70px; text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem; font-weight: 800;
+    border: 3px solid var(--grass);
+    border-radius: 10px; padding: 6px;
+    background: #fff; color: var(--dark);
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .frac-input input::-webkit-inner-spin-button { display: none; }
+  .frac-line { width: 70px; height: 3px; background: var(--dark); border-radius: 2px; }
+  .frac-input.whole input { width: 80px; }
+
+  .check-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 10px 24px;
+    background: var(--grass);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #2a8050;
+    transition: all .15s;
+  }
+  .check-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #2a8050; }
+
+  .feedback {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    padding: 10px 18px;
+    border-radius: 10px;
+    display: none;
+  }
+  .feedback.correct { background: #d4fce4; color: #1a7a44; display: block; }
+  .feedback.wrong   { background: #ffe3de; color: #b03020; display: block; }
+
+  /* ── SIMPLIFY NOTE ── */
+  .simplify-note {
+    font-size: .9rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* ── QUIZ ── */
+  #quiz-section .card { border-color: var(--coral); }
+  .quiz-problem {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--coral);
+  }
+  .quiz-problem .q-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: .8rem;
+    background: var(--coral);
+    color: #fff;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .quiz-problem .prompt {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+  }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 20px;
+    background: #fff;
+    border: 3px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--coral); background: #fff5f3; }
+  .choice-btn.correct { border-color: var(--grass); background: #d4fce4; color: #1a7a44; }
+  .choice-btn.wrong   { border-color: var(--coral); background: #ffe3de; color: #b03020; }
+  .choice-btn:disabled { cursor: default; }
+
+  .quiz-feedback {
+    font-weight: 700;
+    margin-top: 10px;
+    font-size: 1rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { color: #1a7a44; }
+  .quiz-feedback.wrong   { color: #b03020; }
+
+  /* ── SCORE ── */
+  #quiz-score-box {
+    display: none;
+    background: linear-gradient(135deg, var(--coral), #e04020);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  #quiz-score-box h2 { font-size: 2rem; margin-bottom: 8px; }
+  #quiz-score-box p  { font-size: 1.1rem; opacity: .9; }
+  #quiz-score-box .score-big {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.5rem;
+    margin: 10px 0;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  }
+
+  .restart-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    padding: 12px 32px;
+    background: #fff;
+    color: var(--coral);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+    transition: all .15s;
+    margin-top: 14px;
+  }
+  .restart-btn:hover { background: #fff5f3; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: #e8e8e8;
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width .4s ease;
+  }
+  .progress-fill.sky   { background: var(--sky); }
+  .progress-fill.grass { background: var(--grass); }
+  .progress-fill.coral { background: var(--coral); }
+
+  /* ── SHOW WORK TOGGLE ── */
+  .show-work-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: .9rem;
+    padding: 6px 16px;
+    background: #f0f7ff;
+    color: var(--sky);
+    border: 2px solid var(--sky);
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .work-shown { display: none; margin-top: 14px; }
+  .work-shown.open { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 540px) {
+    .card { padding: 18px 16px; }
+    .equation { font-size: 1.2rem; }
+    header h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍕 Multiplying Whole Numbers × Fractions</h1>
+  <p>A 4th Grade Math Lesson — Learn · Practice · Quiz</p>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="learn"    onclick="switchTab('learn')">📚 Learn</button>
+  <button class="tab-btn"        data-tab="practice" onclick="switchTab('practice')">✏️ Practice</button>
+  <button class="tab-btn"        data-tab="quiz"     onclick="switchTab('quiz')">🏆 Quiz</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ LEARN ═══ -->
+<section id="learn-section" class="section active">
+
+  <!-- What is it? -->
+  <div class="card sky">
+    <span class="card-label label-sky">Big Idea</span>
+    <h2>What does it mean to multiply a whole number by a fraction?</h2>
+    <p>
+      When we multiply a <strong>whole number</strong> by a <strong>fraction</strong>, we are finding a <em>part of a group</em>.
+      Think of it like this:
+    </p>
+    <div class="highlight">
+      <span class="emoji">💡</span>
+      <strong>3 × <span class="frac"><span class="num">1</span><span class="den">4</span></span>  means "3 groups of one-fourth"</strong>
+      — just like 3 × 2 means "3 groups of two."
+    </div>
+    <p>This works the same way as regular multiplication — we're just multiplying with fractions!</p>
+  </div>
+
+  <!-- Real World -->
+  <div class="card grass">
+    <span class="card-label label-grass">Real World Connection</span>
+    <h2>🌎 Where Do We See This?</h2>
+
+    <div class="real-world">
+      <div class="icon">🍕</div>
+      <div>
+        <strong>Pizza Party:</strong> Each friend gets <span class="frac"><span class="num">1</span><span class="den">4</span></span> of a pizza.
+        If there are <strong>3 friends</strong>, how much pizza is that altogether?
+        <br>→ <strong>3 × <span class="frac"><span class="num">1</span><span class="den">4</span></span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span></strong>
+      </div>
+    </div>
+
+    <div class="real-world">
+      <div class="icon">🏃</div>
+      <div>
+        <strong>Running Laps:</strong> You run <span class="frac"><span class="num">2</span><span class="den">3</span></span> of a mile each day.
+        After <strong>4 days</strong>, how far have you run?
+        <br>→ <strong>4 × <span class="frac"><span class="num">2</span><span class="den">3</span></span> = <span class="frac"><span class="num">8</span><span class="den">3</span></span> = 2<span class="frac"><span class="num">2</span><span class="den">3</span></span> miles</strong>
+      </div>
+    </div>
+
+    <div class="real-world">
+      <div class="icon">🍪</div>
+      <div>
+        <strong>Cookie Recipe:</strong> A recipe uses <span class="frac"><span class="num">3</span><span class="den">4</span></span> cup of sugar.
+        If you make <strong>2 batches</strong>, how much sugar do you need?
+        <br>→ <strong>2 × <span class="frac"><span class="num">3</span><span class="den">4</span></span> = <span class="frac"><span class="num">6</span><span class="den">4</span></span> = 1<span class="frac"><span class="num">2</span><span class="den">4</span></span> = 1<span class="frac"><span class="num">1</span><span class="den">2</span></span> cups</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- The Rule -->
+  <div class="card sun">
+    <span class="card-label label-sun">The Rule</span>
+    <h2>📏 How Do We Multiply?</h2>
+    <p>It's just <strong>two steps</strong>! Follow this formula:</p>
+
+    <div class="equation">
+      <span class="big">Whole Number</span> × 
+      <span class="frac" style="font-size:1.6rem; color:#d4a017;">
+        <span class="num">numerator</span>
+        <span class="den">denominator</span>
+      </span>
+      &nbsp;=&nbsp;
+      <span class="frac" style="font-size:1.6rem; color:var(--coral);">
+        <span class="num">whole × numerator</span>
+        <span class="den">denominator (stays the same!)</span>
+      </span>
+    </div>
+
+    <div class="highlight">
+      <span class="emoji">🔑</span>
+      <strong>KEY:</strong> Multiply the whole number by the <em>top number</em> (numerator). The <em>bottom number</em> (denominator) never changes!
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Multiply the whole number × the numerator (top).</strong><br>
+        This gives you your new numerator.</p>
+      </div>
+      <div class="step">
+        <p><strong>Keep the denominator (bottom) the same.</strong><br>
+        Write it as the new denominator. You're done!</p>
+      </div>
+      <div class="step">
+        <p><strong>Simplify if needed.</strong><br>
+        If your answer is an improper fraction (top ≥ bottom), convert it to a mixed number. Then check if the fraction part can be simplified.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Worked Examples -->
+  <div class="card purple">
+    <span class="card-label label-purple">Worked Examples</span>
+    <h2>🔍 Let's Walk Through It Together</h2>
+
+    <!-- Example 1 -->
+    <h3>Example 1 — Simple Answer</h3>
+    <div class="equation">
+      <strong>5 × <span class="big-frac"><span class="num">2</span><span class="den">3</span></span> = ?</strong>
+    </div>
+    <div class="steps">
+      <div class="step" style="border-color:var(--purple);">
+        <p><strong>Multiply:</strong> 5 × 2 = <strong>10</strong> → Put 10 on top</p>
+      </div>
+      <div class="step" style="border-color:var(--purple);">
+        <p><strong>Keep denominator:</strong> 3 stays on the bottom</p>
+      </div>
+      <div class="step" style="border-color:var(--purple);">
+        <p><strong>Result: <span class="frac"><span class="num">10</span><span class="den">3</span></span></strong>  — This is an improper fraction! 
+        10 ÷ 3 = <strong>3 remainder 2</strong>, so the answer is <strong>3<span class="frac"><span class="num">2</span><span class="den">3</span></span></strong></p>
+      </div>
+    </div>
+
+    <hr style="border:none; border-top:2px dashed #ddd; margin:18px 0;">
+
+    <!-- Example 2 -->
+    <h3>Example 2 — Stays a Fraction</h3>
+    <div class="equation">
+      <strong>2 × <span class="big-frac"><span class="num">3</span><span class="den">8</span></span> = ?</strong>
+    </div>
+    <div class="steps">
+      <div class="step" style="border-color:var(--purple);">
+        <p><strong>Multiply:</strong> 2 × 3 = <strong>6</strong></p>
+      </div>
+      <div class="step" style="border-color:var(--purple);">
+        <p><strong>Keep denominator:</strong> 8 stays</p>
+      </div>
+      <div class="step" style="border-color:var(--purple);">
+        <p><strong>Result: <span class="frac"><span class="num">6</span><span class="den">8</span></span></strong>
+        — Can we simplify? Yes! 6 and 8 are both divisible by 2 → <strong><span class="frac"><span class="num">3</span><span class="den">4</span></span></strong></p>
+      </div>
+    </div>
+
+    <hr style="border:none; border-top:2px dashed #ddd; margin:18px 0;">
+
+    <!-- Example 3 visual -->
+    <h3>Example 3 — Pizza Model 🍕</h3>
+    <p style="margin-bottom:10px;">Think of <strong>4 × <span class="frac"><span class="num">1</span><span class="den">4</span></span></strong> using pictures:</p>
+    <div class="pie-row" id="pizza-visual"></div>
+    <p style="margin-top:10px;">4 groups of <span class="frac"><span class="num">1</span><span class="den">4</span></span> = <strong><span class="frac"><span class="num">4</span><span class="den">4</span></span> = 1 whole pizza! 🎉</strong></p>
+  </div>
+
+  <!-- Vocabulary -->
+  <div class="card">
+    <span class="card-label label-coral">Key Vocabulary</span>
+    <h2>📖 Words to Know</h2>
+    <ul>
+      <li><strong>Numerator</strong> — the <em>top</em> number in a fraction; tells how many parts we have</li>
+      <li><strong>Denominator</strong> — the <em>bottom</em> number; tells how many equal parts are in the whole</li>
+      <li><strong>Improper fraction</strong> — a fraction where the numerator is <em>bigger than or equal to</em> the denominator (e.g., <span class="frac"><span class="num">7</span><span class="den">4</span></span>)</li>
+      <li><strong>Mixed number</strong> — a whole number plus a fraction (e.g., 1<span class="frac"><span class="num">3</span><span class="den">4</span></span>)</li>
+      <li><strong>Simplify</strong> — to write a fraction in its simplest form by dividing the top and bottom by the same number</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:10px;">
+    <button class="check-btn" style="background:var(--sky); box-shadow:0 5px 0 #0e6fa3; font-size:1.1rem; padding:14px 36px;" onclick="switchTab('practice')">
+      ✏️ I'm Ready to Practice! →
+    </button>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════ PRACTICE ═══ -->
+<section id="practice-section" class="section">
+
+  <div class="card grass" style="text-align:center; padding:20px;">
+    <h2>✏️ Guided Practice</h2>
+    <p>Each problem shows you the steps. Fill in the answer and check your work!</p>
+    <div class="progress-wrap" style="margin-top:14px;">
+      <div class="progress-fill grass" id="practice-progress" style="width:0%"></div>
+    </div>
+    <p id="practice-score-label" style="font-size:.9rem; color:#555;">0 of 6 correct</p>
+  </div>
+
+  <!-- Problems will be rendered by JS -->
+  <div id="practice-problems"></div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════ QUIZ ═══ -->
+<section id="quiz-section" class="section">
+
+  <div id="quiz-score-box">
+    <h2>🏆 Quiz Complete!</h2>
+    <div class="score-big" id="final-score-text">—</div>
+    <p id="final-score-msg"></p>
+    <button class="restart-btn" onclick="restartQuiz()">🔁 Try Again</button>
+  </div>
+
+  <div class="card" style="border-color:var(--coral); text-align:center; padding:20px;" id="quiz-header">
+    <h2>🏆 Quiz Time!</h2>
+    <p>8 questions — no hints! Show what you know. Choose the best answer.</p>
+    <div class="progress-wrap" style="margin-top:14px;">
+      <div class="progress-fill coral" id="quiz-progress" style="width:0%"></div>
+    </div>
+    <p id="quiz-score-label" style="font-size:.9rem; color:#555;">0 of 8 answered</p>
+  </div>
+
+  <div id="quiz-problems"></div>
+
+</section>
+
+
+<script>
+/* ─── TAB SWITCHING ─── */
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tab + '-section').classList.add('active');
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+}
+
+/* ─── FRACTION HELPERS ─── */
+function fracHTML(n, d, color='inherit') {
+  return `<span class="frac" style="color:${color}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+}
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+function simplify(n, d) { const g = gcd(n, d); return [n/g, d/g]; }
+function toMixed(n, d) {
+  if (n < d) return { whole:0, n, d };
+  const w = Math.floor(n/d), rem = n % d;
+  return { whole: w, n: rem, d };
+}
+function fracDisplay(n, d) {
+  // Returns display string for an answer
+  if (n === 0) return '0';
+  const [sn, sd] = simplify(n, d);
+  if (sd === 1) return `${sn}`;
+  if (sn >= sd) {
+    const {whole, n:rn, d:rd} = toMixed(sn, sd);
+    if (rn === 0) return `${whole}`;
+    const [fn, fd] = simplify(rn, rd);
+    return `${whole} and ${fn}/${fd}`;
+  }
+  return `${sn}/${sd}`;
+}
+
+/* ─── PIZZA VISUAL ─── */
+function makePie(shadedOut, totalOut, size=70) {
+  const r = size/2 - 4;
+  const cx = size/2, cy = size/2;
+  const anglePerSlice = (2 * Math.PI) / totalOut;
+  let paths = '';
+  for (let i=0; i<totalOut; i++) {
+    const startAngle = i * anglePerSlice - Math.PI/2;
+    const endAngle = startAngle + anglePerSlice;
+    const x1 = cx + r * Math.cos(startAngle);
+    const y1 = cy + r * Math.sin(startAngle);
+    const x2 = cx + r * Math.cos(endAngle);
+    const y2 = cy + r * Math.sin(endAngle);
+    const large = anglePerSlice > Math.PI ? 1 : 0;
+    const fill = i < shadedOut ? '#1a91d0' : '#e0efff';
+    paths += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large} 1 ${x2},${y2} Z" fill="${fill}" stroke="white" stroke-width="2"/>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#e0efff" stroke="#1a91d0" stroke-width="2"/>${paths}</svg>`;
+}
+
+document.getElementById('pizza-visual').innerHTML =
+  [1,2,3,4].map(i => `
+    <div class="pie-wrap">
+      ${makePie(1, 4, 80)}
+      <span>Group ${i}: ${fracHTML(1,4,'#1a91d0')}</span>
+    </div>
+  `).join('') +
+  `<div style="font-size:1.5rem; font-weight:900; color:var(--grass); align-self:center;">= ${fracHTML(4,4,'var(--coral)')} = 1 🎉</div>`;
+
+
+/* ─── PRACTICE PROBLEMS ─── */
+const practiceData = [
+  { whole:3, num:1, den:4,  hint:'Think: 3 groups of one-fourth. That is like 3 slices each worth 1/4 of a pizza.' },
+  { whole:2, num:3, den:5,  hint:'Multiply 2 × 3 for the top number. The 5 stays on the bottom.' },
+  { whole:4, num:2, den:3,  hint:'4 × 2 = 8, so your answer starts as 8/3. Is that an improper fraction?' },
+  { whole:6, num:1, den:2,  hint:'6 × 1 = 6. So 6/2 — can you simplify that? 6 divided by 2 is…' },
+  { whole:3, num:3, den:4,  hint:'3 × 3 = 9. So the answer is 9/4. Convert to a mixed number!' },
+  { whole:5, num:2, den:5,  hint:'5 × 2 = 10. So 10/5 — how many times does 5 go into 10?' },
+];
+
+let practiceCorrect = Array(practiceData.length).fill(false);
+
+function buildPractice() {
+  const container = document.getElementById('practice-problems');
+  container.innerHTML = '';
+  practiceData.forEach((p, idx) => {
+    const ansN = p.whole * p.num;
+    const ansD = p.den;
+    // Simplify for display reference
+    const [sn, sd] = simplify(ansN, ansD);
+    const mixed = toMixed(sn, sd);
+
+    const div = document.createElement('div');
+    div.className = 'practice-problem';
+    div.id = `pp-${idx}`;
+    div.innerHTML = `
+      <div class="prompt">
+        Problem ${idx+1}: &nbsp;
+        <strong>${p.whole}</strong> × ${fracHTML(p.num, p.den, 'var(--grass)')} = ?
+      </div>
+
+      <div class="step-boxes">
+        <div class="step-box">
+          <strong>Step 1 — Multiply the top</strong>
+          ${p.whole} × ${p.num} = <strong>${ansN}</strong>
+        </div>
+        <div class="step-box">
+          <strong>Step 2 — Keep the bottom</strong>
+          Denominator stays: <strong>${ansD}</strong>
+        </div>
+        <div class="step-box">
+          <strong>Step 3 — Simplify</strong>
+          ${ansN}/${ansD} → ${mixed.whole > 0 ? (mixed.n > 0 ? `${mixed.whole} and ${mixed.n}/${mixed.d}` : `${mixed.whole}`) : `${sn}/${sd}`}
+        </div>
+      </div>
+
+      <div class="answer-row">
+        <label>Your Answer:</label>
+        ${mixed.whole > 0 && mixed.n > 0
+          ? `<div class="frac-input whole"><input type="number" id="w-${idx}" placeholder="0" min="0"></div>
+             <span style="font-size:1.2rem;font-weight:800;margin:0 6px;">and</span>`
+          : `<span id="w-${idx}-hidden"></span>`
+        }
+        <div class="frac-input">
+          <input type="number" id="n-${idx}" placeholder="?" min="0">
+          <div class="frac-line"></div>
+          <input type="number" id="d-${idx}" placeholder="?" min="1">
+        </div>
+        <button class="check-btn" onclick="checkPractice(${idx})">Check ✓</button>
+      </div>
+      <p class="simplify-note">💡 Simplify your answer and convert improper fractions to mixed numbers.</p>
+      <div class="feedback" id="fb-${idx}"></div>
+      <button class="show-work-btn" onclick="toggleHint(${idx})">💬 Show Hint</button>
+      <div class="work-shown" id="hint-${idx}">
+        <div class="highlight"><span class="emoji">💬</span> ${p.hint}</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleHint(idx) {
+  const el = document.getElementById(`hint-${idx}`);
+  el.classList.toggle('open');
+}
+
+function checkPractice(idx) {
+  const p = practiceData[idx];
+  const ansN = p.whole * p.num;
+  const ansD = p.den;
+  const [sn, sd] = simplify(ansN, ansD);
+  const mixed = toMixed(sn, sd);
+
+  const fb = document.getElementById(`fb-${idx}`);
+  fb.className = 'feedback';
+
+  // Collect student inputs
+  let studentWhole = 0, studentN = 0, studentD = 1;
+
+  if (mixed.whole > 0 && mixed.n > 0) {
+    studentWhole = parseInt(document.getElementById(`w-${idx}`)?.value || '0');
+    studentN = parseInt(document.getElementById(`n-${idx}`).value || '0');
+    studentD = parseInt(document.getElementById(`d-${idx}`).value || '1');
+  } else {
+    studentN = parseInt(document.getElementById(`n-${idx}`).value || '0');
+    studentD = parseInt(document.getElementById(`d-${idx}`).value || '1');
+    studentWhole = 0;
+  }
+
+  if (!studentD || studentD === 0) { fb.className='feedback wrong'; fb.textContent='⚠️ Please fill in all boxes.'; return; }
+
+  // Convert student answer to improper fraction
+  const stuTotalN = studentWhole * studentD + studentN;
+
+  // Normalize both
+  const [stuSN, stuSD] = simplify(stuTotalN, studentD);
+  // Correct answer as improper
+  const [corrSN, corrSD] = [sn, sd];
+
+  const isCorrect = (stuSN === corrSN && stuSD === corrSD);
+
+  if (isCorrect) {
+    fb.className = 'feedback correct';
+    fb.textContent = '🎉 Correct! Great work!';
+    if (!practiceCorrect[idx]) {
+      practiceCorrect[idx] = true;
+      updatePracticeScore();
+    }
+  } else {
+    fb.className = 'feedback wrong';
+    const correctStr = mixed.whole > 0 && mixed.n > 0
+      ? `${mixed.whole} and ${mixed.n}/${mixed.d}`
+      : (sd === 1 ? `${sn}` : `${sn}/${sd}`);
+    fb.textContent = `❌ Not quite. The correct answer is ${correctStr}. Try again!`;
+  }
+}
+
+function updatePracticeScore() {
+  const count = practiceCorrect.filter(Boolean).length;
+  const pct = Math.round((count / practiceData.length) * 100);
+  document.getElementById('practice-progress').style.width = pct + '%';
+  document.getElementById('practice-score-label').textContent = `${count} of ${practiceData.length} correct`;
+}
+
+buildPractice();
+
+
+/* ─── QUIZ ─── */
+const quizData = [
+  {
+    q: ()=>`What is 3 × ${fracHTML(1,4,'var(--coral)')}?`,
+    choices: ['3/4','1/4','3/3','4/3'],
+    correct: 0,
+    explain: '3 × 1 = 3. Keep the 4 on the bottom. Answer: 3/4.'
+  },
+  {
+    q: ()=>`What is 5 × ${fracHTML(2,3,'var(--coral)')}?`,
+    choices: ['7/3','10/3 = 3 and 1/3','2/15','10/15'],
+    correct: 1,
+    explain: '5 × 2 = 10. Denominator stays 3. So 10/3 = 3 and 1/3.'
+  },
+  {
+    q: ()=>`What is 4 × ${fracHTML(3,8,'var(--coral)')}?`,
+    choices: ['12/8 = 3/2 = 1 and 1/2','7/8','3/32','12/32'],
+    correct: 0,
+    explain: '4 × 3 = 12. Keep the 8. Simplify 12/8 = 3/2 = 1 and 1/2.'
+  },
+  {
+    q: ()=>`A recipe needs ${fracHTML(3,4,'var(--coral)')} cup of sugar. You make 2 batches. How much sugar is needed?`,
+    choices: ['3/8 cup','5/4 = 1 and 1/4 cups','6/4 = 1 and 1/2 cups','3/2 cup'],
+    correct: 2,
+    explain: '2 × 3 = 6. Denominator stays 4. Simplify 6/4 = 3/2 = 1 and 1/2 cups.'
+  },
+  {
+    q: ()=>`What is 6 × ${fracHTML(1,2,'var(--coral)')}?`,
+    choices: ['6/2 = 3','6/12','3/2','1/12'],
+    correct: 0,
+    explain: '6 × 1 = 6. Keep the 2. 6/2 = 3 (a whole number).'
+  },
+  {
+    q: ()=>`You walk ${fracHTML(2,5,'var(--coral)')} of a mile every day. How far do you walk in 3 days?`,
+    choices: ['5/6 miles','2/15 miles','6/5 = 1 and 1/5 miles','3/5 miles'],
+    correct: 2,
+    explain: '3 × 2 = 6. Keep the 5. 6/5 = 1 and 1/5 miles.'
+  },
+  {
+    q: ()=>`Which expression means "4 groups of ${fracHTML(1,3,'var(--coral)')} "?`,
+    choices: ['4 + 1/3','1/3 ÷ 4','4 × 1/3','4 ÷ 3'],
+    correct: 2,
+    explain: '4 groups of 1/3 means you multiply: 4 × 1/3.'
+  },
+  {
+    q: ()=>`What is 7 × ${fracHTML(2,7,'var(--coral)')}?`,
+    choices: ['14/7 = 2','2/49','9/7','14/49'],
+    correct: 0,
+    explain: '7 × 2 = 14. Keep the 7. 14/7 = 2 (a whole number).'
+  },
+];
+
+let quizAnswered = Array(quizData.length).fill(null);
+let quizCorrect  = Array(quizData.length).fill(false);
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-problems');
+  container.innerHTML = '';
+  quizData.forEach((q, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-problem';
+    div.id = `qp-${idx}`;
+    div.innerHTML = `
+      <span class="q-label">Question ${idx+1}</span>
+      <div class="prompt">${q.q()}</div>
+      <div class="choices">
+        ${q.choices.map((c,ci) => `
+          <button class="choice-btn" onclick="answerQuiz(${idx},${ci})" id="qc-${idx}-${ci}">
+            ${String.fromCharCode(65+ci)}. ${c}
+          </button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb-${idx}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answerQuiz(qIdx, choiceIdx) {
+  if (quizAnswered[qIdx] !== null) return; // Already answered
+  quizAnswered[qIdx] = choiceIdx;
+
+  const q = quizData[qIdx];
+  const isCorrect = (choiceIdx === q.correct);
+  quizCorrect[qIdx] = isCorrect;
+
+  // Style buttons
+  document.querySelectorAll(`[id^="qc-${qIdx}-"]`).forEach(btn => {
+    btn.disabled = true;
+  });
+  document.getElementById(`qc-${qIdx}-${q.correct}`).classList.add('correct');
+  if (!isCorrect) {
+    document.getElementById(`qc-${qIdx}-${choiceIdx}`).classList.add('wrong');
+  }
+
+  // Feedback
+  const fb = document.getElementById(`qfb-${qIdx}`);
+  fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  fb.textContent = isCorrect
+    ? `✅ Correct! ${q.explain}`
+    : `❌ Not quite. ${q.explain}`;
+
+  updateQuizScore();
+
+  // Check if all answered
+  if (quizAnswered.every(a => a !== null)) {
+    setTimeout(showFinalScore, 800);
+  }
+}
+
+function updateQuizScore() {
+  const answered = quizAnswered.filter(a => a !== null).length;
+  const pct = Math.round((answered / quizData.length) * 100);
+  document.getElementById('quiz-progress').style.width = pct + '%';
+  document.getElementById('quiz-score-label').textContent = `${answered} of ${quizData.length} answered`;
+}
+
+function showFinalScore() {
+  const correct = quizCorrect.filter(Boolean).length;
+  const total = quizData.length;
+  const pct = Math.round((correct/total)*100);
+
+  let msg = '';
+  if (pct === 100) msg = '🌟 Perfect score! You are a fraction master!';
+  else if (pct >= 75) msg = '🎉 Great job! You have a strong understanding!';
+  else if (pct >= 50) msg = '👍 Good effort! Try reviewing the Learn section and try again.';
+  else msg = '📚 Keep practicing! Go back to Learn and try again — you\'ve got this!';
+
+  document.getElementById('final-score-text').textContent = `${correct} / ${total}`;
+  document.getElementById('final-score-msg').textContent = msg;
+  document.getElementById('quiz-score-box').style.display = 'block';
+  document.getElementById('quiz-score-box').scrollIntoView({behavior:'smooth'});
+}
+
+function restartQuiz() {
+  quizAnswered = Array(quizData.length).fill(null);
+  quizCorrect  = Array(quizData.length).fill(false);
+  document.getElementById('quiz-score-box').style.display = 'none';
+  document.getElementById('quiz-progress').style.width = '0%';
+  document.getElementById('quiz-score-label').textContent = `0 of ${quizData.length} answered`;
+  buildQuiz();
+  document.getElementById('quiz-header').scrollIntoView({behavior:'smooth'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
